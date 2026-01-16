@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Default Dark Mode */
+        --color-brand-black: #000000;
+        --color-brand-prussian: #14213d;
+        --color-brand-white: #ffffff;
+        --color-brand-grey: #e5e5e5;
+        --color-brand-orange: #fca311;
+    }
+
+    [data-theme='light'] {
+        /* Light Mode Overrides */
+        --color-brand-black: #ffffff;
+        /* Background becomes white */
+        --color-brand-prussian: #f0f4f8;
+        /* Secondary background becomes light grey/blue */
+        --color-brand-white: #0f172a;
+        /* Text becomes dark slate */
+        --color-brand-grey: #475569;
+        /* Muted text becomes slate-600 */
+        --color-brand-orange: #ea580c;
+        /* Orange becomes slightly darker for contrast */
+    }
+
+    body {
+        @apply bg-brand-black text-brand-white transition-colors duration-500 ease-in-out;
+    }
+
+    * {
+        transition-property: background-color, border-color, color, fill, stroke;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 500ms;
+    }
+}
